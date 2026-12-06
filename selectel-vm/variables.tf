@@ -43,7 +43,7 @@ variable "vm_tags" {
 variable "assign_floating_ip" {
   description = "Assign a public Floating IP to the VM"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "floating_ip_pool" {
