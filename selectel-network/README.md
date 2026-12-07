@@ -28,23 +28,17 @@ module "network" {
   network_name       = "k8s-network"
   external_network_id = var.external_network_id
 
-  admin_state_up = true
-
   subnets = {
     workers = {
       name            = "k8s-workers"
       cidr            = "10.10.1.0/24"
-      ip_version      = 4
-      enable_dhcp     = true
-      dns_nameservers = ["8.8.8.8", "1.1.1.1"]
+      dns_nameservers = ["10.10.1.2", "10.10.1.3"]
     }
 
     services = {
       name            = "k8s-services"
       cidr            = "10.10.2.0/24"
-      ip_version      = 4
-      enable_dhcp     = true
-      dns_nameservers = ["8.8.8.8", "1.1.1.1"]
+      dns_nameservers = ["10.10.2.2", "10.10.2.3"]
     }
   }
 }

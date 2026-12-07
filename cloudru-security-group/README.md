@@ -41,15 +41,6 @@ module "security_group" {
       ip_protocol      = "IP_PROTOCOL_TCP"
     }
   }
-
-  egress_rules = {
-    all = {
-      port_range       = "any"
-      description      = "Allow all outbound traffic"
-      remote_ip_prefix = "0.0.0.0/0"
-      ip_protocol      = "IP_PROTOCOL_ANY"
-    }
-  }
 }
 ```
 
@@ -80,7 +71,7 @@ By default, the module allows all outbound IPv4 traffic:
 - Port range: `any`
 - Destination: `0.0.0.0/0`
 
-Override `egress_rules` to define custom outbound traffic policies.
+Override default `egress_rules` to define custom outbound traffic policies.
 
 ## Notes
 

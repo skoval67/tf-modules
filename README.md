@@ -100,8 +100,6 @@ module "worker" {
   flavor_id  = openstack_compute_flavor_v2.small.id
 
   security_group_ids = [module.ssh-sg.id, module.web-sg.id]
-
-  assign_floating_ip = false
 }
 ```
 
