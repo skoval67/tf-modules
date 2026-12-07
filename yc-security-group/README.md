@@ -36,12 +36,10 @@ module "security_group" {
     },
     {
       protocol = "TCP"
-      from_port = 443
-      to_port   = 443
+      port = 443
       cidr      = ["0.0.0.0/0"]
     },
     {
-      protocol = "ANY"
       predefined_target = "loadbalancer_healthchecks"
     }
   ]

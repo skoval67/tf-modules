@@ -6,7 +6,7 @@ resource "cloudru_evolution_compute_security_group" "this" {
     name = var.zone
   }
 
-  description = "Группа безопасности для ВМ"
+  description = var.description
 }
 
 # Ingress rules

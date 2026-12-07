@@ -2,11 +2,6 @@ variable "network_name" {
   type = string
 }
 
-variable "external_network_id" {
-  type        = string
-  description = "External network ID for router"
-}
-
 variable "subnets" {
   description = "List of private subnets"
 
@@ -20,7 +15,19 @@ variable "subnets" {
 }
 
 variable "admin_state_up" {
-  description = "Group options"
+  description = "The administrative state of the network."
   type        = bool
   default     = true
+}
+
+variable "external" {
+  description = "Specifies whether the network resource has the external routing facility."
+  type        = bool
+  default     = true
+}
+
+variable "region" {
+  type        = string
+  description = "The region in which to obtain the V2 Networking client. If omitted, the region argument of the provider is used."
+  default     = null
 }

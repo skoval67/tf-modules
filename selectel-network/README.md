@@ -28,23 +28,17 @@ module "network" {
   network_name       = "k8s-network"
   external_network_id = var.external_network_id
 
-  admin_state_up = true
-
   subnets = {
     workers = {
       name            = "k8s-workers"
       cidr            = "10.10.1.0/24"
-      ip_version      = 4
-      enable_dhcp     = true
-      dns_nameservers = ["8.8.8.8", "1.1.1.1"]
+      dns_nameservers = ["10.10.1.2", "10.10.1.3"]
     }
 
     services = {
       name            = "k8s-services"
       cidr            = "10.10.2.0/24"
-      ip_version      = 4
-      enable_dhcp     = true
-      dns_nameservers = ["8.8.8.8", "1.1.1.1"]
+      dns_nameservers = ["10.10.2.2", "10.10.2.3"]
     }
   }
 }
@@ -55,9 +49,10 @@ module "network" {
 | Name | Type | Default | Description |
 |---|---|---|---|
 | network_name | string | Required | Network name |
-| external_network_id | string | Required | External network ID used by the router |
+| external | bool | `true` | Specifies whether the network resource has the external routing facility |
 | subnets | map(object) | Required | Subnet definitions |
 | admin_state_up | bool | `true` | Administrative state of the network |
+| region | string | `null` | The region in which to obtain the V2 Networking client. If omitted, the region argument of the provider is used. |
 
 ### Subnet Object
 

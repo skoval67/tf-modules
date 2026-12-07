@@ -2,6 +2,10 @@ output "id" {
   value = openstack_networking_network_v2.this.id
 }
 
+output "region" {
+  value = openstack_networking_network_v2.this.region
+}
+
 output "subnets" {
   description = "Subnet information"
 

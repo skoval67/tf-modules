@@ -35,8 +35,6 @@ module "vm" {
     var.security_group_id
   ]
 
-  image_name = "Debian 13 (Trixie) 64-bit"
-
   cloud_init_userdata = file("${path.module}/cloud-init.yaml")
 
   vm_tags = [
@@ -44,8 +42,6 @@ module "vm" {
     "worker",
     "production"
   ]
-
-  assign_floating_ip = false
 }
 ```
 
@@ -58,11 +54,12 @@ module "vm" {
 | subnet_id | string | Required | Existing subnet ID |
 | flavor_id | string | Required | OpenStack flavor ID |
 | security_group_ids | list(string) | `[]` | Security group IDs |
-| image_name | string | `Debian 13 (Trixie) 64-bit` | Image name |
+| image_name | string | Required | Image name |
 | cloud_init_userdata | string | `null` | Cloud-init user data |
 | vm_tags | set(string) | `[]` | VM tags |
-| assign_floating_ip | bool | `true` | Allocate and associate Floating IP |
+| assign_floating_ip | bool | `false` | Allocate and associate Floating IP |
 | floating_ip_pool | string | `external-network` | Floating IP pool |
+| region | string | `null` | The region in which to obtain the V2 Networking client. If omitted, the region argument of the provider is used. |
 
 ## Cloud-init
 
@@ -90,8 +87,7 @@ When `assign_floating_ip` is enabled, the module allocates a Floating IP from th
 
 - The network and subnet must exist before creating the VM.
 - The selected image and flavor must be available in the configured region.
-- Floating IP allocation is enabled by default in the current implementation.
-- Set `assign_floating_ip = false` for private-only instances.
+- Floating IP allocation is disabled by default in the current implementation.
 - The module does not create networks or security groups.
 
 ## Versioning

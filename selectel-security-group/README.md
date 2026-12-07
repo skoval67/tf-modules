@@ -22,28 +22,24 @@ The OpenStack provider must be configured in the root module.
 
 ```hcl
 module "security_group" {
-  source = "git::https://github.com/skoval67/tf-modules.git//selectel-security_group?ref=v0.1.0"
+  source = "git::https://github.com/skoval67/tf-modules.git//selectel-security-group?ref=v0.1.0"
 
   name = "k8s-workers"
 
   ingress_rules = {
     ssh = {
-      protocol         = "tcp"
       port_range_min   = 22
-      port_range_max   = 22
       remote_ip_prefix = "10.10.0.0/24"
     }
 
     https = {
-      protocol         = "tcp"
       port_range_min   = 443
-      remote_ip_prefix = "0.0.0.0/0"
     }
 
     icmp = {
       protocol         = "icmp"
       port_range_min   = -1
-      remote_ip_prefix = "10.10.0.0/16"
+      remote_ip_prefix = "10.10.0.0/24"
     }
   }
 }
@@ -55,6 +51,7 @@ module "security_group" {
 |---|---|---|---|
 | name | string | Required | Security group name |
 | ingress_rules | map(object) | Required | Incoming traffic rules |
+| region | string | `null` | The region in which to obtain the V2 Networking client. If omitted, the region argument of the provider is used. |
 
 ### Ingress Rule Object
 
@@ -77,5 +74,5 @@ module "security_group" {
 ## Versioning
 
 ```hcl
-source = "git::https://github.com/skoval67/tf-modules.git//selectel-security_group?ref=v0.1.0"
+source = "git::https://github.com/skoval67/tf-modules.git//selectel-security-group?ref=v0.1.0"
 ```

@@ -14,6 +14,12 @@ variable "zone" {
   default     = "ru.AZ-2"
 }
 
+variable "description" {
+  type     = string
+  default  = null
+  nullable = true
+}
+
 variable "ingress_rules" {
   description = "Список входящих правил группы безопасности"
 
@@ -36,7 +42,7 @@ variable "egress_rules" {
   }))
 
   default = {
-    ip = {
+    all = {
       port_range       = "any"
       description      = "Разрешить весь исходящий трафик"
       remote_ip_prefix = "0.0.0.0/0"

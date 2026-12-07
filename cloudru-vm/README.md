@@ -37,14 +37,8 @@ module "vm" {
   cloud_init_userdata = file("${path.module}/cloud-init.yaml")
 
   options = {
-    flavor             = "gen-1-1"
-    disk_size          = 30
-    disk_type          = "HDD"
-    bootable           = true
-    attach_external_ip = false
-    encrypted          = false
-    readonly           = false
-    shared             = false
+    disk_size          = 100
+    disk_type          = "SSD"
     description        = "Kubernetes worker node"
   }
 }
@@ -59,7 +53,7 @@ module "vm" {
 | subnet_id | string | Required | Existing subnet ID |
 | security_group_id | string | Required | Existing security group ID |
 | disk_name | string | Required | Boot disk name |
-| cloud_init_userdata | string | Required | Cloud-init configuration |
+| cloud_init_userdata | string | null | Cloud-init configuration |
 | zone | string | `ru.AZ-2` | Availability zone |
 | options | object | `{}` | VM and disk options |
 

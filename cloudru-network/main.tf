@@ -6,7 +6,7 @@ resource "cloudru_evolution_compute_subnet" "this" {
     name = var.zone
   }
 
-  description    = "Подсеть для ВМ"
+  description    = var.options.description
   subnet_address = var.subnet_address
   routed_network = var.options.routed_network
   default        = var.options.default

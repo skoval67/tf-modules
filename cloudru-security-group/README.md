@@ -21,7 +21,7 @@ The provider must be configured in the root module.
 
 ```hcl
 module "security_group" {
-  source = "git::https://github.com/skoval67/tf-modules.git//cloudru-security_group?ref=v0.1.0"
+  source = "git::https://github.com/skoval67/tf-modules.git//cloudru-security-group?ref=v0.1.0"
 
   project_id = var.project_id
   name       = "k8s-workers"
@@ -39,15 +39,6 @@ module "security_group" {
       description      = "HTTPS access"
       remote_ip_prefix = "0.0.0.0/0"
       ip_protocol      = "IP_PROTOCOL_TCP"
-    }
-  }
-
-  egress_rules = {
-    all = {
-      port_range       = "any"
-      description      = "Allow all outbound traffic"
-      remote_ip_prefix = "0.0.0.0/0"
-      ip_protocol      = "IP_PROTOCOL_ANY"
     }
   }
 }
@@ -80,7 +71,7 @@ By default, the module allows all outbound IPv4 traffic:
 - Port range: `any`
 - Destination: `0.0.0.0/0`
 
-Override `egress_rules` to define custom outbound traffic policies.
+Override default `egress_rules` to define custom outbound traffic policies.
 
 ## Notes
 
@@ -93,5 +84,5 @@ Override `egress_rules` to define custom outbound traffic policies.
 Pin the module to a Git tag:
 
 ```hcl
-source = "git::https://github.com/skoval67/tf-modules.git//cloudru-security_group?ref=v0.1.0"
+source = "git::https://github.com/skoval67/tf-modules.git//cloudru-security-group?ref=v0.1.0"
 ```
