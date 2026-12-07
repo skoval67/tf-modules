@@ -37,14 +37,8 @@ module "vm" {
   cloud_init_userdata = file("${path.module}/cloud-init.yaml")
 
   options = {
-    flavor             = "gen-1-1"
-    disk_size          = 30
-    disk_type          = "HDD"
-    bootable           = true
-    attach_external_ip = false
-    encrypted          = false
-    readonly           = false
-    shared             = false
+    disk_size          = 100
+    disk_type          = "SSD"
     description        = "Kubernetes worker node"
   }
 }
