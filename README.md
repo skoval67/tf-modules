@@ -50,6 +50,14 @@ The modules can be used independently or combined to build more complex infrastr
 |---|---|
 | [yc-security-group](./yc-security-group) | Creates VPC security groups and manages ingress and egress rules |
 
+### MWS Cloud
+
+| Module | Description |
+|---|---|
+| [mws-network](./mws-network) | Creates VPC networks and subnets |
+| [mws-vm](./mws-vm) | Provisions virtual machines, disks, and network interfaces |
+| [mws-firewall](./mws-firewall) | Creates and configures cloud firewalls and network access rules |
+
 ## Requirements
 
 - Terraform >= 1.5.0
@@ -157,7 +165,7 @@ module "evo-vm" {
   cloud_init_userdata = templatefile("${path.module}/users.yml.tpl", {
     ssh_public_key = file("~/.ssh/id_ed25519.pub")
     vm_name        = "evo-vm"
-    admin_pass = "${var.admin_pass}"
+    admin_pass = var.admin_pass
   })
 }
 ```
@@ -178,6 +186,67 @@ module "security_group" {
       cidr     = ["10.10.0.0/24"]
     }
   ]
+}
+```
+
+### Example: MWS Virtual Machine
+
+```hcl
+data "mws_compute_image" "debian-12" {
+  image   = "mws-debian-12-v20260916"
+  project = "mws-debian"
+}
+
+module "Network1" {
+  source = "git::https://github.com/skoval67/tf-modules.git//mws-network?ref=v0.1.0"
+
+  name = "network1"
+  subnets = {
+    subnet1 = {
+      name    = "k8s-subnet"
+      address = "192.168.10.0/24"
+    }
+
+    subnet2 = {
+      region  = "ru-siberia1"
+      name    = "database-subnet"
+      address = "192.168.20.0/24"
+      dhcp_options = {
+        domain_name         = "example.com"
+        domain_name_servers = ["192.168.20.1", "192.168.20.2"]
+        ntp_servers         = ["192.168.20.1", "192.168.20.2"]
+      }
+    }
+  }
+}
+
+module "srvr1" {
+  source = "git::https://github.com/skoval67/tf-modules.git//mws-vm?ref=v0.1.0"
+
+  vm_name = "srvr1"
+  network = module.Network1.network
+  subnet  = module.Network1.subnets.subnet1
+  cloud_init_userdata = templatefile("${path.module}/users.yml.tpl", {
+    ssh_public_key = file("~/.ssh/id_ed25519.pub")
+    vm_name        = "srvr1"
+    admin_pass     = var.admin_pass
+  })
+
+  disks = {
+    boot = {
+      name     = "boot"
+      boot     = true
+      image_id = data.mws_compute_image.debian-12.metadata.id
+    }
+    data = {
+      name = "data"
+    }
+  }
+
+  options = {
+    description = "app"
+    assign_external_ip = true
+  }
 }
 ```
 

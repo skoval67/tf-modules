@@ -30,6 +30,7 @@ variable "options" {
     routed_network = optional(bool, true)
     default        = optional(bool, true)
     dns_servers    = optional(list(string), ["8.8.4.4", "8.8.8.8"])
+    description = optional(string, null)
   })
   default = {}
 }

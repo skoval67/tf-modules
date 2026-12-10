@@ -64,6 +64,7 @@ variable "options" {
     service_account           = optional(string, null) # Id сервисного аккаунта
     display_name              = optional(string, null)
     description               = optional(string, null)
+    assign_external_ip = optional(bool, false)
   })
 
   validation {

@@ -5,6 +5,8 @@ resource "mws_vpc_address" "this" {
 }
 
 resource "mws_vpc_external_address" "this" {
+  count = var.options.attach_external_ip ? 1 : 0
+
   external_address = "${var.vm_name}-external-address"
   region           = var.subnet.region
 }
@@ -64,13 +66,13 @@ resource "mws_compute_virtual_machine" "this" {
             address = {
               ref = mws_vpc_address.this.metadata.id
             }
-            one_to_one_nat = {
+            one_to_one_nat = var.options.assign_external_ip ? {
               external = {
                 address = {
                   ref = mws_vpc_external_address.this.metadata.id
                 }
               }
-            }
+            } : null
           }
         ]
       }

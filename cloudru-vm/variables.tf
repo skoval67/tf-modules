@@ -27,6 +27,8 @@ variable "security_group_id" {
 variable "cloud_init_userdata" {
   description = "Cloud-init конфигурация в обычном текстовом виде"
   type        = string
+  default = null
+  nullable = true
 }
 
 variable "disk_name" {
@@ -42,11 +44,15 @@ variable "options" {
     disk_type          = optional(string, "HDD")
     bootable           = optional(bool, true)
     attach_external_ip = optional(bool, false)
-    image_id           = optional(string, "9c20ad2f-0253-4674-99fb-2373481be414") /* Debian 12 */
+    image_id           = optional(string, null)
     encrypted          = optional(bool, false)
     readonly           = optional(bool, false)
     shared             = optional(bool, false)
-    description        = optional(string, "ВМ, созданная через Terraform")
+    description        = optional(string, null)
   })
   default = {}
+  validation {
+    condition     = var.options.image_id != null
+    error_message = "The image_id must have a valid value."
+  }
 }
