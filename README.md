@@ -2,7 +2,7 @@
 
 A collection of reusable Terraform modules for provisioning and managing cloud infrastructure across multiple cloud providers.
 
-The repository provides modular and reusable infrastructure components for Cloud.ru, Selectel, and Yandex Cloud, following Infrastructure as Code (IaC) practices.
+The repository provides modular and reusable infrastructure components for Cloud.ru, Selectel, Yandex Cloud and MWS, following Infrastructure as Code (IaC) practices.
 
 ## Overview
 
@@ -25,6 +25,7 @@ The modules can be used independently or combined to build more complex infrastr
 | Cloud.ru | Cloud.ru Evolution | Network, Virtual Machine, Security Group |
 | Selectel | OpenStack | Network, Virtual Machine, Security Group |
 | Yandex Cloud | Yandex Cloud | Security Group |
+| MWS | MWS Cloud Platform | Network, Virtual Machine, Firewall |
 
 ## Available Modules
 
