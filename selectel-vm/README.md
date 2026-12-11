@@ -54,10 +54,10 @@ module "vm" {
 | subnet_id | string | Required | Existing subnet ID |
 | flavor_id | string | Required | OpenStack flavor ID |
 | security_group_ids | list(string) | `[]` | Security group IDs |
-| image_name | string | `Debian 13 (Trixie) 64-bit` | Image name |
+| image_name | string | Required | Image name |
 | cloud_init_userdata | string | `null` | Cloud-init user data |
 | vm_tags | set(string) | `[]` | VM tags |
-| assign_floating_ip | bool | `true` | Allocate and associate Floating IP |
+| assign_floating_ip | bool | `false` | Allocate and associate Floating IP |
 | floating_ip_pool | string | `external-network` | Floating IP pool |
 
 ## Cloud-init

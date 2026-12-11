@@ -27,7 +27,6 @@ variable "cloud_init_userdata" {
 variable "image_name" {
   description = "Имя загрузочного образа"
   type        = string
-  default     = "Debian 13 (Trixie) 64-bit"
 }
 
 variable "flavor_id" {

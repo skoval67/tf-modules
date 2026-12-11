@@ -22,7 +22,7 @@ The OpenStack provider must be configured in the root module.
 
 ```hcl
 module "security_group" {
-  source = "git::https://github.com/skoval67/tf-modules.git//selectel-security_group?ref=v0.1.0"
+  source = "git::https://github.com/skoval67/tf-modules.git//selectel-security-group?ref=v0.1.0"
 
   name = "k8s-workers"
 
@@ -73,5 +73,5 @@ module "security_group" {
 ## Versioning
 
 ```hcl
-source = "git::https://github.com/skoval67/tf-modules.git//selectel-security_group?ref=v0.1.0"
+source = "git::https://github.com/skoval67/tf-modules.git//selectel-security-group?ref=v0.1.0"
 ```

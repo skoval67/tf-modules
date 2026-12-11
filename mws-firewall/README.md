@@ -87,5 +87,5 @@ The map key is used as the firewall rule name.
 ## Versioning
 
 ```hcl
-source = "git::https://github.com/skoval67/tf-modules.git//cloudru-vm?ref=v0.1.0"
+source = "git::https://github.com/skoval67/tf-modules.git//mws-firewall?ref=v0.1.0"
 ```

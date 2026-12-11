@@ -35,7 +35,7 @@ module "Network1" {
       region  = "ru-siberia1"
 
       dhcp_options = {
-        domain_name         = "examle.com"
+        domain_name         = "example.com"
         domain_name_servers = ["10.10.1.2", "10.10.1.3"]
         ntp_servers         = ["10.10.1.10"]
       }

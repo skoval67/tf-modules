@@ -25,7 +25,7 @@ The modules can be used independently or combined to build more complex infrastr
 | Cloud.ru | Cloud.ru Evolution | Network, Virtual Machine, Security Group |
 | Selectel | OpenStack | Network, Virtual Machine, Security Group |
 | Yandex Cloud | Yandex Cloud | Security Group |
-| MWS | MWS Cloud Platform | Network, Virtual Machine, Firewall |
+| MWS Cloud| MWS | Network, Virtual Machine, Firewall |
 
 ## Available Modules
 

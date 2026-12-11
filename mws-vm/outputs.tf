@@ -7,5 +7,5 @@ output "internal_ip" {
 }
 
 output "external_ip" {
-  value = mws_vpc_external_address.this.status.ip_address
+  value = try(mws_vpc_external_address.this[0].status.ip_address, null)
 }

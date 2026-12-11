@@ -10,7 +10,7 @@ Terraform module for provisioning virtual machines in MWS Cloud.
 - Allows specifying a custom image for each disk.
 - Requires exactly one boot disk.
 - Creates a primary network address in an existing VPC subnet.
-- Allocates an external IP address and configures one-to-one NAT.
+- Optionally allocates an external IP address and configures one-to-one NAT.
 - Supports cloud-init user data.
 - Supports custom VM types and availability zones.
 - Supports service account assignment.
@@ -54,7 +54,8 @@ module "srvr1" {
   }
 
   options = {
-    description = "app"
+    description        = "app"
+    assign_external_ip = true
   }
 }
 
@@ -99,7 +100,7 @@ The configuration includes:
 - **Boot disks** — creates a boot disk for each VM using the retrieved Debian 12 image.
 - **Data disks** — provisions an additional data disk for `srvr2` VM.
 - **Cloud-init configuration** — configures the VMs using a shared `users.yml.tpl` template. The template receives the SSH public key, VM hostname and administrator password.
-- **VM configuration** — assigns the `app` tag to both virtual machines. The second VM additionally uses a specific availability zone (`ru-siberia1-a`) and service account.
+- **VM configuration** — Assigns the app description to both virtual machines. The Ansible dynamic inventory script uses this value as a grouping label. The second VM additionally uses a specific availability zone (`ru-siberia1-a`) and service account.
 
 #### Ansible Inventory Integration
 
@@ -167,6 +168,7 @@ The `options` object supports the following attributes:
 | `service_account` | `string` | `null` | Service account ID |
 | `display_name` | `string` | `null` | Display name |
 | `description` | `string` | `null` | VM description |
+| `assign_external_ip` | `bool` | `false` | Allocates an external IP address and configures one-to-one NAT |
 
 ## Cloud-init
 
@@ -201,15 +203,15 @@ If `cloud_init_userdata` is `null`, no user-data attribute is added to the VM me
 The module uses an existing VPC network and subnet.
 
 It creates:
-
 - A primary private IP address in the specified subnet.
-- An external IP address.
 - A network interface attached to the VM.
-- A one-to-one NAT association between the private and external IP addresses.
+- An external IP address and one-to-one NAT association when `assign_external_ip = true`.
+
+By default, external IP assignment is disabled.
 
 The `subnet` variable accepts an object containing the subnet ID, region, name and CIDR. This allows passing subnet information directly from the output of the `mws-network` module.
 
-The module also validates that the selected VM availability zone belongs to the same region as the subnet.
+The module validates that the selected VM availability zone belongs to the same region as the subnet.
 
 ## Notes
 
@@ -218,7 +220,7 @@ The module also validates that the selected VM availability zone belongs to the 
 - Exactly one boot disk must be specified.
 - The boot disk must have a valid `image_id`.
 - Disk names must be unique.
-- The module creates an external IP address and configures one-to-one NAT for the primary network interface.
+- Optionally the module can create an external IP address and configures one-to-one NAT for the primary network interface.
 - The module does not create VPC networks or subnets.
 - The selected VM type, disk type and image must be available in the target region.
 - Ensure that the MWS project has sufficient quotas for the selected VM type and disks.
