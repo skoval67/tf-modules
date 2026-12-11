@@ -14,6 +14,12 @@ variable "zone" {
   default     = "ru.AZ-2"
 }
 
+variable "description" {
+  type = string
+  default = null
+  nullable = true
+}
+
 variable "ingress_rules" {
   description = "Список входящих правил группы безопасности"
 

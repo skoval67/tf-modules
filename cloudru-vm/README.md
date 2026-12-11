@@ -53,7 +53,7 @@ module "vm" {
 | subnet_id | string | Required | Existing subnet ID |
 | security_group_id | string | Required | Existing security group ID |
 | disk_name | string | Required | Boot disk name |
-| cloud_init_userdata | string | Required | Cloud-init configuration |
+| cloud_init_userdata | string | null | Cloud-init configuration |
 | zone | string | `ru.AZ-2` | Availability zone |
 | options | object | `{}` | VM and disk options |
 
