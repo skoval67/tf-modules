@@ -3,6 +3,13 @@ variable "network" {
   type        = string
 }
 
+variable "project" {
+  description = "Путь к проекту"
+  type        = string
+  default     = null
+  nullable    = true
+}
+
 variable "rules" {
   description = "Map of firewall rules"
 

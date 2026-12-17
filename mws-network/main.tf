@@ -1,5 +1,6 @@
 resource "mws_vpc_network" "this" {
   network = var.name
+  project = var.project
 }
 
 resource "mws_vpc_subnet" "this" {
@@ -10,4 +11,5 @@ resource "mws_vpc_subnet" "this" {
   cidr         = each.value.address           # СIDR
   dhcp_options = each.value.dhcp_options
   region       = "rm/regions/${each.value.region}"
+  project      = var.project
 }

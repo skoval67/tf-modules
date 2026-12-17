@@ -3,6 +3,13 @@ variable "name" {
   type        = string
 }
 
+variable "project" {
+  description = "Путь к проекту"
+  type        = string
+  default     = null
+  nullable    = true
+}
+
 variable "subnets" {
   description = "Map of VPC subnets"
 
