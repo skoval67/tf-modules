@@ -8,6 +8,13 @@ variable "network" {
   type        = string
 }
 
+variable "project" {
+  description = "Путь к проекту"
+  type        = string
+  default     = null
+  nullable    = true
+}
+
 variable "subnet" {
   description = "Subnet where the VM will be deployed"
   type = object({
@@ -64,7 +71,7 @@ variable "options" {
     service_account           = optional(string, null) # Id сервисного аккаунта
     display_name              = optional(string, null)
     description               = optional(string, null)
-    assign_external_ip = optional(bool, false)
+    assign_external_ip        = optional(bool, false)
   })
 
   validation {

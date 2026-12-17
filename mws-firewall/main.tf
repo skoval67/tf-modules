@@ -1,6 +1,7 @@
 resource "mws_vpc_firewall_rule" "this" {
   for_each = var.rules
 
+  project = var.project
   metadata = {
     display_name = coalesce(each.value.display_name, each.key)
   }

@@ -1,5 +1,6 @@
 resource "mws_vpc_address" "this" {
   network = var.network
+  project = var.project
   subnet  = var.subnet.id
   address = "${var.vm_name}-primary-address"
 }
@@ -7,6 +8,7 @@ resource "mws_vpc_address" "this" {
 resource "mws_vpc_external_address" "this" {
   count = var.options.assign_external_ip ? 1 : 0
 
+  project          = var.project
   external_address = "${var.vm_name}-external-address"
   region           = var.subnet.region
 }
@@ -14,6 +16,7 @@ resource "mws_vpc_external_address" "this" {
 resource "mws_compute_disk" "this" {
   for_each = var.disks
 
+  project   = var.project
   disk      = "${var.vm_name}-${each.value.name}"
   disk_type = each.value.type
   iops      = each.value.iops
@@ -26,6 +29,7 @@ resource "mws_compute_virtual_machine" "this" {
   virtual_machine = var.vm_name
   vm_type         = "vmTypes/${var.options.vm_type}"
   zone            = var.options.zone
+  project         = var.project
   service_account = var.options.service_account
 
   hardware = {
