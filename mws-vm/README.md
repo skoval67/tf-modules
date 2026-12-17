@@ -133,6 +133,7 @@ The inventory script uses this value to group the discovered hosts under the cor
 | `disks` | `map(object)` | Required | Map of virtual machine disks |
 | `cloud_init_userdata` | `string` | `null` | Cloud-init user data |
 | `options` | `object` | `{}` | Virtual machine configuration options |
+| `project` | MWS Cloud project ID. Specifies the project in which the module resources will be created. If not specified, the default project configured in the provider is used. | `string` | `null` | no |
 
 ### Disk Configuration
 

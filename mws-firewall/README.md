@@ -56,6 +56,7 @@ The MWS provider must be configured in the root module.
 |---|---|---|---|---|
 | `network` | ID of the VPC network | `string` | — | yes |
 | `rules` | Map of firewall rules | `map(object(...))` | — | yes |
+| `project` | MWS Cloud project ID. Specifies the project in which the module resources will be created. If not specified, the default project configured in the provider is used. | `string` | `null` | no |
 
 ### Firewall rule attributes
 
