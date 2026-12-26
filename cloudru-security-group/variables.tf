@@ -15,8 +15,8 @@ variable "zone" {
 }
 
 variable "description" {
-  type = string
-  default = null
+  type     = string
+  default  = null
   nullable = true
 }
 
