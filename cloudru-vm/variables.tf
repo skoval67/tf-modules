@@ -27,8 +27,8 @@ variable "security_group_id" {
 variable "cloud_init_userdata" {
   description = "Cloud-init конфигурация в обычном текстовом виде"
   type        = string
-  default = null
-  nullable = true
+  default     = null
+  nullable    = true
 }
 
 variable "disk_name" {

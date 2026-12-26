@@ -1,12 +1,19 @@
+data "openstack_networking_network_v2" "external" {
+  external = var.external
+  region   = var.region
+}
+
 resource "openstack_networking_network_v2" "this" {
   name           = var.network_name
   admin_state_up = var.admin_state_up
+  region         = var.region
 }
 
 resource "openstack_networking_subnet_v2" "this" {
   for_each = var.subnets
 
   name       = each.value.name
+  region     = var.region
   network_id = openstack_networking_network_v2.this.id
 
   cidr       = each.value.cidr
@@ -18,7 +25,8 @@ resource "openstack_networking_subnet_v2" "this" {
 
 resource "openstack_networking_router_v2" "router" {
   name                = "${var.network_name}-router"
-  external_network_id = var.external_network_id
+  external_network_id = data.openstack_networking_network_v2.external.id
+  region              = var.region
 }
 
 resource "openstack_networking_router_interface_v2" "this" {
@@ -26,4 +34,5 @@ resource "openstack_networking_router_interface_v2" "this" {
 
   router_id = openstack_networking_router_v2.router.id
   subnet_id = each.value.id
+  region    = var.region
 }

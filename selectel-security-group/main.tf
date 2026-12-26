@@ -1,6 +1,7 @@
 resource "openstack_networking_secgroup_v2" "this" {
   name        = var.name
   description = "Security group for virtual machines"
+  region      = var.region
 }
 
 resource "openstack_networking_secgroup_rule_v2" "ingress" {
@@ -14,4 +15,5 @@ resource "openstack_networking_secgroup_rule_v2" "ingress" {
   remote_ip_prefix = each.value.remote_ip_prefix
 
   security_group_id = openstack_networking_secgroup_v2.this.id
+  region            = var.region
 }

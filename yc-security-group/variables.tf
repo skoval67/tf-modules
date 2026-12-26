@@ -11,13 +11,13 @@ variable "network_id" {
 variable "ingresses" {
   description = "Ingress rules"
   type = list(object({
-    protocol           = optional(string, "ANY")
-    cidr               = optional(list(string), [])
-    sg_id              = optional(string, "")
-    port               = optional(number, -1)
-    from_port          = optional(number, -1)
-    to_port            = optional(number, -1)
-    predefined_target  = optional(string, "")
+    protocol          = optional(string, "ANY")
+    cidr              = optional(list(string), [])
+    sg_id             = optional(string, "")
+    port              = optional(number, -1)
+    from_port         = optional(number, -1)
+    to_port           = optional(number, -1)
+    predefined_target = optional(string, "")
   }))
   default = []
 }
