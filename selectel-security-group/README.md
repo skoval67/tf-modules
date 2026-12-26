@@ -51,6 +51,7 @@ module "security_group" {
 |---|---|---|---|
 | name | string | Required | Security group name |
 | ingress_rules | map(object) | Required | Incoming traffic rules |
+| region | string | `null` | The region in which to obtain the V2 Networking client. If omitted, the region argument of the provider is used. |
 
 ### Ingress Rule Object
 

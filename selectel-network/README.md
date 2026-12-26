@@ -49,9 +49,10 @@ module "network" {
 | Name | Type | Default | Description |
 |---|---|---|---|
 | network_name | string | Required | Network name |
-| external_network_id | string | Required | External network ID used by the router |
+| external | bool | `true` | Specifies whether the network resource has the external routing facility |
 | subnets | map(object) | Required | Subnet definitions |
 | admin_state_up | bool | `true` | Administrative state of the network |
+| region | string | `null` | The region in which to obtain the V2 Networking client. If omitted, the region argument of the provider is used. |
 
 ### Subnet Object
 

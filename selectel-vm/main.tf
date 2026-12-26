@@ -38,4 +38,8 @@ resource "openstack_compute_instance_v2" "this" {
   }
 
   user_data = var.cloud_init_userdata
+
+  lifecycle {
+    ignore_changes = [user_data]
+  }
 }

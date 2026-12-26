@@ -59,6 +59,7 @@ module "vm" {
 | vm_tags | set(string) | `[]` | VM tags |
 | assign_floating_ip | bool | `false` | Allocate and associate Floating IP |
 | floating_ip_pool | string | `external-network` | Floating IP pool |
+| region | string | `null` | The region in which to obtain the V2 Networking client. If omitted, the region argument of the provider is used. |
 
 ## Cloud-init
 

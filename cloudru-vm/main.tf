@@ -90,4 +90,7 @@ resource "cloudru_evolution_compute_vm" "this" {
   ]
 
   cloud_init_userdata = var.cloud_init_userdata != null ? base64encode(var.cloud_init_userdata) : null
+  lifecycle {
+    ignore_changes = [cloud_init_userdata]
+  }
 }
